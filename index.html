@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>La Revolución Inacabada: Reconstrucción (1865–1877)</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #f5f5f5;
+      background: radial-gradient(circle at top, #223344 0%, #050810 45%, #020308 100%);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .background {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -3;
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,0.04) 0, transparent 60%),
+        linear-gradient(to bottom, #050810 0%, #020308 55%, #000000 100%);
+    }
+
+    .tree-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      background:
+        url("https://images.pexels.com/photos/2387873/pexels-photo-2387873.jpeg?auto=compress&cs=tinysrgb&w=1600")
+        center bottom / cover no-repeat;
+      opacity: 0.28;
+      filter: blur(0.5px) saturate(1.1);
+      mix-blend-mode: screen;
+    }
+
+    .fog {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(255,255,255,0.12), transparent 55%),
+        radial-gradient(circle at 80% 10%, rgba(255,255,255,0.10), transparent 55%);
+      animation: fogMove 40s ease-in-out infinite alternate;
+      opacity: 0.6;
+      z-index: -1;
+    }
+
+    @keyframes fogMove {
+      0% { transform: translate3d(-20px, 0, 0); }
+      100% { transform: translate3d(40px, 10px, 0); }
+    }
+
+    header {
+      padding: 3rem 1.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .title-box {
+      display: inline-block;
+      padding: 1.5rem 2.5rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(135deg, rgba(10,15,25,0.9), rgba(10,25,40,0.9));
+      box-shadow: 0 0 35px rgba(0,0,0,0.7);
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.6rem;
+      text-shadow: 0 0 18px rgba(0,0,0,0.8);
+    }
+
+    h2.subtitle {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #c5d4ff;
+      margin-bottom: 0.3rem;
+    }
+
+    .hola-profe {
+      font-size: 0.95rem;
+      color: #ffe27a;
+      margin-top: 0.4rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto 3rem;
+      padding: 0 1.5rem 3rem;
+    }
+
+    .accordion {
+      display: none;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(8,15,30,0.96), rgba(7,10,18,0.98));
+      border-radius: 1.1rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow:
+        0 22px 45px rgba(0,0,0,0.75),
+        inset 0 0 0 1px rgba(255,255,255,0.02);
+      backdrop-filter: blur(18px);
+      position: relative;
+      transform-style: preserve-3d;
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.16), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover {
+      box-shadow:
+        0 28px 55px rgba(0,0,0,0.9),
+        0 0 32px rgba(90,169,255,0.35);
+      border-color: rgba(90,169,255,0.7);
+      background: radial-gradient(circle at top, rgba(12,24,48,0.98), rgba(5,8,16,0.98));
+    }
+
+    .card-header {
+      padding: 1.3rem 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: relative;
+      z-index: 2;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .card-header:focus-visible {
+      outline: 2px solid #5aa9ff;
+      outline-offset: 3px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #e6eeff;
+    }
+
+    .card-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #c9d8ff;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card.open .card-icon {
+      transform: rotate(90deg);
+      background: rgba(90,169,255,0.25);
+      border-color: rgba(90,169,255,0.9);
+    }
+
+    .card-content {
+      padding: 0 1.8rem 1.5rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .card.open .card-content {
+      max-height: 2000px;
+    }
+
+    .card-content p {
+      margin-bottom: 0.8rem;
+      text-align: justify;
+      color: #ecf0ff;
+      font-size: 0.96rem;
+    }
+
+    strong {
+      color: #ffe27a;
+      font-weight: 600;
+    }
+
+    em {
+      color: #a4c8ff;
+    }
+
+    /* Panel inicial */
+    .start-panel {
+      max-width: 480px;
+      margin: 0 auto 2rem;
+      padding: 1.5rem 1.8rem 2rem;
+      border-radius: 1.1rem;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: linear-gradient(145deg, rgba(8,15,30,0.96), rgba(7,10,18,0.98));
+      box-shadow:
+        0 22px 45px rgba(0,0,0,0.75),
+        inset 0 0 0 1px rgba(255,255,255,0.02);
+      backdrop-filter: blur(18px);
+    }
+
+    .start-panel h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.7rem;
+      color: #e6eeff;
+    }
+
+    .start-panel p {
+      font-size: 0.96rem;
+      color: #dfe6ff;
+      margin-bottom: 0.9rem;
+    }
+
+    .language-buttons {
+      display: flex;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .lang-btn, .primary-btn {
+      flex: 1;
+      padding: 0.6rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(15,30,50,0.9);
+      color: #f5f5ff;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s ease, transform 0.1s ease, border-color 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: rgba(90,169,255,0.3);
+      border-color: rgba(90,169,255,0.9);
+    }
+
+    .lang-btn:hover, .primary-btn:hover {
+      background: rgba(90,169,255,0.32);
+      border-color: rgba(90,169,255,0.9);
+      transform: translateY(-1px);
+    }
+
+    .input-group {
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .input-group label {
+      font-size: 0.9rem;
+      color: #cdd8ff;
+    }
+
+    .input-group input {
+      padding: 0.55rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(5,10,20,0.9);
+      color: #f5f5ff;
+      font-size: 0.9rem;
+    }
+
+    .input-group input:focus {
+      outline: 2px solid #5aa9ff;
+      outline-offset: 2px;
+    }
+
+    .helper-text {
+      font-size: 0.8rem;
+      color: #ffe27a;
+      margin-top: 0.3rem;
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 0.5rem;
+      font-weight: 600;
+    }
+
+    /* Quiz */
+    .quiz-box {
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed rgba(255,255,255,0.18);
+    }
+
+    .quiz-question {
+      font-size: 0.94rem;
+      margin-bottom: 0.6rem;
+      color: #ffe27a;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .quiz-option {
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(10,20,35,0.95);
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .quiz-option:hover:not(.disabled) {
+      background: rgba(90,169,255,0.32);
+      border-color: rgba(90,169,255,0.9);
+      transform: translateY(-1px);
+    }
+
+    .quiz-option.correct {
+      background: rgba(76,175,80,0.35);
+      border-color: rgba(129,199,132,0.9);
+    }
+
+    .quiz-option.incorrect {
+      background: rgba(244,67,54,0.35);
+      border-color: rgba(239,154,154,0.9);
+    }
+
+    .quiz-option.disabled {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .quiz-message {
+      font-size: 0.86rem;
+      min-height: 1.1rem;
+      color: #ffb6b6;
+    }
+
+    .quiz-timer {
+      font-size: 0.82rem;
+      color: #a4c8ff;
+      margin-top: 0.2rem;
+    }
+
+    /* INTRO DOBLE: pantalla negra + 2 mensajes */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.8s ease;
+    }
+
+    #intro-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #intro-step-1,
+    #intro-step-2 {
+      text-align: center;
+    }
+
+    .intro-message {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #f5f5f5;
+      opacity: 0;
+      animation: fadeInText 2s ease forwards;
+    }
+
+    .intro-subtext {
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #bbbbbb;
+      opacity: 0;
+      animation: fadeInText 2s ease forwards;
+      animation-delay: 0.7s;
+    }
+
+    @keyframes fadeInText {
+      0% {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      header {
+        padding-top: 2rem;
+      }
+      .title-box {
+        padding: 1.2rem 1.5rem;
+      }
+      h1 {
+        font-size: 1.4rem;
+      }
+      main {
+        padding: 0 1rem 2rem;
+      }
+      .card-header {
+        padding: 1.1rem 1.3rem;
+      }
+      .card-content {
+        padding: 0 1.3rem 1.1rem;
+      }
+      body {
+        font-size: 16px;
+      }
+      .card-content p {
+        font-size: 0.98rem;
+      }
+      .fog {
+        animation: none;
+        opacity: 0.4;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- INTRO DOBLE: EN CAMINO + CRÉDITOS -->
+  <div id="intro-screen">
+    <!-- ETAPA 1: En camino / On the way -->
+    <div id="intro-step-1">
+      <div class="intro-message">En camino</div>
+      <div class="intro-subtext">On the way</div>
+    </div>
+
+    <!-- ETAPA 2: Créditos en inglés -->
+    <div id="intro-step-2" style="display:none;">
+      <div class="intro-message">Systems & design by Jesus Gimenez</div>
+      <div class="intro-subtext">Historical synthesis by Jorgina</div>
+    </div>
+  </div>
+
+  <div class="background"></div>
+  <div class="tree-layer"></div>
+  <div class="fog"></div>
+
+  <header>
+    <div class="title-box">
+      <h1 id="main-title">La Revolución Inacabada: Éxitos y Fracasos de la Reconstrucción (1865–1877)</h1>
+      <h2 class="subtitle" id="subtitle">
+        Un periodo de cambio profundo, esperanza y traición en la historia de Estados Unidos
+      </h2>
+      <div class="hola-profe" id="hola-profe">Hola profe Delcid</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Panel inicial: idioma + nombre -->
+    <section class="start-panel" id="start-panel">
+      <h3 id="start-greeting">Hola, ¿qué tal? 🙂</h3>
+      <p id="start-intro">
+        Antes de empezar, elige tu idioma y dime tu nombre para que pueda explicarte todo paso a paso.
+      </p>
+
+      <div class="input-group">
+        <label id="language-label">¿Qué idioma prefieres?</label>
+        <div class="language-buttons">
+          <button type="button" class="lang-btn active" data-lang="es">Español</button>
+          <button type="button" class="lang-btn" data-lang="en">English</button>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="name-input" id="name-label">¿Cómo te llamas?</label>
+        <input id="name-input" type="text" placeholder="Escribe tu nombre aquí" />
+        <div class="helper-text" id="helper-text">
+          Por ejemplo: Pablo, María, Jesús...
+        </div>
+      </div>
+
+      <button type="button" class="primary-btn" id="start-btn">
+        Empezar 🚀
+      </button>
+    </section>
+
+    <div class="accordion" id="accordion">
+
+      <!-- Introducción -->
+      <article class="card" data-section-index="0">
+        <button class="card-header" aria-expanded="true">
+          <div class="card-title" data-i18n-key="intro-title">Introducción</div>
+          <div class="card-icon" aria-hidden="true">▶</div>
+        </button>
+        <div class="card-content">
+          <p data-i18n-key="intro-text"></p>
+
+          <div class="quiz-box" data-section="0">
+            <div class="quiz-question" data-i18n-key="quiz0-question"></div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false" data-i18n-key="quiz0-opt1"></button>
+              <button class="quiz-option" data-correct="true" data-i18n-key="quiz0-opt2"></button>
+              <button class="quiz-option" data-correct="false" data-i18n-key="quiz0-opt3"></button>
+            </div>
+            <div class="quiz-message"></div>
+            <div class="quiz-timer"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Éxitos Políticos -->
+      <article class="card" data-section-index="1">
+        <button class="card-header" aria-expanded="false">
+          <div class="card-title" data-i18n-key="political-title">
+            Éxitos Políticos y el Punto de Inflexión Legal
+          </div>
+          <div class="card-icon" aria-hidden="true">▶</div>
+        </button>
+        <div class="card-content">
+          <p data-i18n-key="political-text1"></p>
+          <p data-i18n-key="political-text2"></p>
+
+          <div class="quiz-box" data-section="1">
+            <div class="quiz-question" data-i18n-key="quiz1-question"></div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="true" data-i18n-key="quiz1-opt1"></button>
+              <button class="quiz-option" data-correct="false" data-i18n-key="quiz1-opt2"></button>
+              <button class="quiz-option" data-correct="false" data-i18n-key="quiz1-opt3"></button>
+            </div>
+            <div class="quiz-message"></div>
+            <div class="quiz-timer"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Fracasos Económicos -->
+      <article class="card" data-section-index="2">
+        <button class="card-header" aria-expanded="false">
+          <div class="card-title" data-i18n-key="economic-title">
+            Fracasos Económicos: La Continuidad de la Dependencia
+          </div>
+          <div class="card-icon" aria-hidden="true">▶</div>
+        </button>
+        <div class="card-content">
+          <p data-i18n-key="economic-text1"></p>
+          <p data-i18n-key="economic-text2"></p>
+
+          <div class="quiz-box" data-section="2">
+            <div class="quiz-question" data-i18n-key="quiz2-question"></div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false" data-i18n-key="quiz2-opt1"></button>
+              <button class="quiz-option" data-correct="true" data-i18n-key="quiz2-opt2"></button>
+              <button class="quiz-option" data-correct="false" data-i18n-key="quiz2-opt3"></button>
+            </div>
+            <div class="quiz-message"></div>
+            <div class="quiz-timer"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Colapso Social -->
+      <article class="card" data-section-index="3">
+        <button class="card-header" aria-expanded="false">
+          <div class="card-title" data-i18n-key="social-title">
+            Colapso Social y el Fin de la Protección Federal
+          </div>
+          <div class="card-icon" aria-hidden="true">▶</div>
+        </button>
+        <div class="card-content">
+          <p data-i18n-key="social-text1"></p>
+          <p data-i18n-key="social-text2"></p>
+
+          <div class="quiz-box" data-section="3">
+            <div class="quiz-question" data-i18n-key="quiz3-question"></div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false" data-i18n-key="quiz3-opt1"></button>
+              <button class="quiz-option" data-correct="false" data-i18n-key="quiz3-opt2"></button>
+              <button class="quiz-option" data-correct="true" data-i18n-key="quiz3-opt3"></button>
+            </div>
+            <div class="quiz-message"></div>
+            <div class="quiz-timer"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Conclusión -->
+      <article class="card" data-section-index="4">
+        <button class="card-header" aria-expanded="false">
+          <div class="card-title" data-i18n-key="conclusion-title">
+            Conclusión
+          </div>
+          <div class="card-icon" aria-hidden="true">▶</div>
+        </button>
+        <div class="card-content">
+          <p data-i18n-key="conclusion-text"></p>
+
+          <div class="quiz-box" data-section="4">
+            <div class="quiz-question" data-i18n-key="quiz4-question"></div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="true" data-i18n-key="quiz4-opt1"></button>
+              <button class="quiz-option" data-correct="false" data-i18n-key="quiz4-opt2"></button>
+              <button class="quiz-option" data-correct="false" data-i18n-key="quiz4-opt3"></button>
+            </div>
+            <div class="quiz-message"></div>
+            <div class="quiz-timer"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- RESUMEN: JORGINA AND JESUS -->
+      <article class="card" data-section-index="5">
+        <button class="card-header" aria-expanded="false">
+          <div class="card-title">Resumen: Jorgina and Jesus</div>
+          <div class="card-icon" aria-hidden="true">▶</div>
+        </button>
+        <div class="card-content">
+          <p>
+            Aquí va el resumen especial que conecta todo lo que aprendiste con nuestra interpretación
+            personal de la Reconstrucción, hecho por Jorgina y Jesús. Más al rato tú vas a cambiar este
+            texto por lo que quieras escribirle a la profe, por ejemplo cómo se sintieron los ex esclavos,
+            qué hubiera pasado si la Reconstrucción no fallaba tanto, o qué lección deja esto para el
+            presente.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <script>
+    const translations = {
+      es: {
+        mainTitle: "La Revolución Inacabada: Éxitos y Fracasos de la Reconstrucción (1865–1877)",
+        subtitle: "Un periodo de cambio profundo, esperanza y traición en la historia de Estados Unidos",
+        holaProfe: "Hola profe Delcid",
+        startGreeting: "Hola, ¿qué tal? 🙂",
+        startIntro: "Antes de empezar, elige tu idioma y dime tu nombre para que pueda explicarte todo paso a paso.",
+        languageLabel: "¿Qué idioma prefieres?",
+        nameLabel: "¿Cómo te llamas?",
+        namePlaceholder: "Escribe tu nombre aquí",
+        helperText: "Por ejemplo: Pablo, María, Jesús...",
+        startBtn: "Empezar 🚀",
+
+        introTitle: "Introducción",
+        introText: name =>
+          `Hola ${name}, la conclusión de la Guerra Civil estadounidense en abril de 1865 no trajo consigo una paz inmediata, sino que sumergió a la nación en una crisis constitucional, política y social sin precedentes. El triunfo de la Unión sobre la Confederación dejó tras de sí un Sur devastado físicamente y una nación profundamente dividida sobre cómo proceder. El gobierno federal se enfrentó al desafío monumental de reintegrar a los antiguos estados confederados y definir el estatus legal, social y económico de cuatro millones de afroamericanos recién liberados de la esclavitud. Esta era, conocida como la Reconstrucción, fue un intento ambicioso y a menudo caótico de reconstruir el tejido político del Sur sobre nuevos principios de igualdad, abordando la "casa dividida" sobre la que Lincoln advirtió años antes. La pregunta central no era solo cómo unificar el país, sino qué significaba la libertad para los antiguos esclavos y cómo proteger sus derechos en una sociedad hostil. Aunque la Reconstrucción funcionó como un punto de inflexión radical al establecer las bases constitucionales para la ciudadanía y el sufragio masculino mediante las Enmiendas 13, 14 y 15, terminó siendo un éxito incompleto. Fracasó en garantizar la igualdad económica y social a largo plazo, ya que el auge del sistema de aparcería (sharecropping) y la retirada de la protección federal en 1877 restauraron la supremacía blanca y la subordinación política de los afroamericanos en el Sur.`,
+
+        politicalTitle: "Éxitos Políticos y el Punto de Inflexión Legal",
+        politicalText1: name =>
+          `La Reconstrucción fue un éxito político significativo en la medida en que redefinió por completo la relación entre el gobierno federal y los estados, así como la definición misma de ciudadano estadounidense. Según Brinkley, la aprobación de las Enmiendas de la Reconstrucción representó un cambio monumental en la estructura de poder federal, limitando la soberanía de los estados para discriminar. La 13ª Enmienda, ratificada en 1865, abolió oficialmente la esclavitud en todo el territorio estadounidense, eliminando la base legal de la economía sureña. Sin embargo, los estados sureños respondieron rápidamente implementando los "Códigos Negros", leyes diseñadas para restringir la libertad de los libertos y forzarlos de nuevo a trabajar en plantaciones bajo condiciones similares a la esclavitud.`,
+        politicalText2:
+          `En respuesta a esta resistencia, el Congreso Radical aprobó la 14ª Enmienda, que garantizó la "protección igualitaria de las leyes" y la ciudadanía por nacimiento, anulando de facto el infame fallo de la Corte Suprema en el caso Dred Scott de 1857, que previamente había negado la ciudadanía a los negros. Finalmente, la 15ª Enmienda prohibió a los estados negar el voto por motivos de raza, color o condición previa de servidumbre. Estas enmiendas rompieron drásticamente con el pasado constitucional estadounidense. Bajo la protección de las Leyes de Reconstrucción de 1867, que dividieron al Sur en distritos militares gobernados por generales de la Unión, los afroamericanos comenzaron a ejercer un poder político real. Por primera vez, hombres negros participaron activamente en convenciones constitucionales para redactar nuevas constituciones estatales progresistas y fueron elegidos para altos cargos públicos. Esto incluyó a casi 2,000 afroamericanos ocupando cargos a nivel local, estatal y federal, destacando figuras como Hiram Revels y Blanche K. Bruce, quienes se convirtieron en los primeros senadores afroamericanos en la historia de EE. UU. Este periodo demostró que una democracia interracial era posible en el Sur, marcando un "punto de inflexión" definitivo, aunque breve, en la historia estadounidense.`,
+
+        economicTitle: "Fracasos Económicos: La Continuidad de la Dependencia",
+        economicText1: name =>
+          `A pesar de estos avances legales y políticos, la era fracasó estrepitosamente en proporcionar la base económica necesaria para una verdadera independencia y ciudadanía plena. Brinkley señala con énfasis que la incapacidad del gobierno federal para implementar una reforma agraria significativa —a menudo resumida en la frustrada promesa de "40 acres y una mula"— dejó a la inmensa mayoría de los libertos sin tierras propias y sin capital. Sin medios de producción, los afroamericanos se vieron obligados a trabajar para sus antiguos amos. El gobierno federal, en su mayoría, respetó los derechos de propiedad de los antiguos confederados por encima de las necesidades de los libertos, lo que limitó severamente el impacto de la Reconstrucción.`,
+        economicText2:
+          `En consecuencia, el Sur hizo una rápida transición hacia los sistemas de sharecropping (aparcería) y el crop-lien (gravamen sobre las cosechas). En el sistema de aparcería, los agricultores negros trabajaban parcelas de tierra propiedad de blancos a cambio de una parte de la cosecha final. Sin embargo, los terratenientes imponían tasas de interés exorbitantes por las herramientas, semillas y alimentos suministrados a crédito durante el año. Además, los dueños de las tierras solían llevar la contabilidad del sistema, lo que llevaba a fraudes frecuentes donde el aparcero siempre terminaba debiendo más dinero del que ganaba. Esto atrapaba a los agricultores en un ciclo permanente de deuda impagable, obligándolos a permanecer en la tierra para intentar saldarla, año tras año. Esta estructura económica sirvió como una clara continuidad de la economía de plantación, donde los afroamericanos seguían dependiendo del trabajo ajeno y permanecían subordinados económicamente, socavando severamente la libertad política que técnicamente habían ganado mediante las enmiendas constitucionales.`,
+
+        socialTitle: "Colapso Social y el Fin de la Protección Federal",
+        socialText1:
+          `Los éxitos sociales de la Reconstrucción, como la creación de escuelas públicas por parte de la Oficina de Libertos (Freedmen’s Bureau) y la fundación de universidades para afroamericanos, fueron finalmente desmantelados por la violencia organizada y el cansancio político del Norte. Grupos terroristas como el Ku Klux Klan utilizaron el asesinato, el linchamiento y la intimidación para impedir que los afroamericanos ejercieran sus nuevos derechos constitucionales y para aterrorizar a los blancos republicanos (scalawags y carpetbaggers). A medida que el apoyo del Norte a la Reconstrucción disminuía debido a problemas económicos internos (como el Pánico de 1873) y a la corrupción política, el gobierno federal se volvió reacio a seguir utilizando la fuerza militar para proteger a los libertos.`,
+        socialText2:
+          `La era llegó a su fracaso definitivo con el disputado Compromiso de 1877, que resolvió la elección presidencial entre Rutherford B. Hayes y Samuel Tilden. A cambio de la presidencia, Hayes acordó retirar las últimas tropas federales del Sur y permitir que los estados sureños manejaran sus propios asuntos. Esto condujo a la inmediata "Redención" de los gobiernos sureños por parte de los demócratas blancos, quienes rápidamente implementaron los Códigos Negros y, más tarde, las leyes Jim Crow para institucionalizar la segregación y privar de derechos a los afroamericanos, eliminando casi por completo su participación política. Como ilustra Brinkley, la retirada de la supervisión federal significó que las promesas constitucionales de la década de 1860 permanecerían incumplidas durante casi un siglo.`,
+
+        conclusionTitle: "Conclusión",
+        conclusionText: name =>
+          `En resumen, la Reconstrucción fue una revolución que comenzó pero no terminó, un intento de cambiar profundamente la estructura social del Sur que fue frustrado por la resistencia local y la indiferencia nacional. Si bien tuvo éxito en crear un nuevo marco legal duradero que finalmente reconocía a los afroamericanos como ciudadanos con igualdad de derechos ante la ley, fracasó en desmantelar las jerarquías económicas y sociales del Viejo Sur. La era terminó en una paradoja trágica: la "Revolución Inacabada" proporcionó las armas legales (las enmiendas 14 y 15) que más tarde se utilizarían en el Movimiento por los Derechos Civiles del siglo XX, pero a corto plazo, dejó a los antiguos esclavos en un estado de "libertad" precaria que a menudo era indistinguible de su servidumbre anterior. La Reconstrucción sentó los precedentes legales, pero la falta de compromiso económico y social impidió que esos derechos se hicieran realidad para la mayoría de los afroamericanos hasta mucho después. Gracias por llegar hasta aquí, ${name}, lo estás haciendo muy bien 💪📚`,
+
+        quiz0Question: "Después del final de la Guerra Civil, ¿qué problema principal enfrenta Estados Unidos?",
+        quiz0Opt1: "Todo se reconstruye rápidamente sin conflictos.",
+        quiz0Opt2: "Definir cómo reintegrar el Sur y qué significa la libertad para los ex esclavos.",
+        quiz0Opt3: "Decidir si seguir la monarquía británica.",
+
+        quiz1Question: "¿Qué hicieron las Enmiendas 13, 14 y 15 durante la Reconstrucción?",
+        quiz1Opt1: "Abolieron la esclavitud, definieron la ciudadanía y protegieron el voto de los hombres afroamericanos.",
+        quiz1Opt2: "Devolvieron el poder total a los estados del Sur.",
+        quiz1Opt3: "Prohibieron las elecciones en el Sur.",
+
+        quiz2Question: "¿Por qué el sistema de aparcería mantenía a muchos afroamericanos en dependencia económica?",
+        quiz2Opt1: "Porque siempre les pagaban salarios altos.",
+        quiz2Opt2: "Porque se endeudaban por las herramientas y casi nunca podían pagar.",
+        quiz2Opt3: "Porque no se les permitía trabajar la tierra.",
+
+        quiz3Question: "¿Qué efecto tuvo el Compromiso de 1877?",
+        quiz3Opt1: "Reforzó la presencia del ejército federal en el Sur.",
+        quiz3Opt2: "Retiró las tropas federales y permitió que los gobiernos blancos del Sur limitaran los derechos afroamericanos.",
+        quiz3Opt3: "Terminó la Guerra de Independencia contra Gran Bretaña.",
+
+        quiz4Question: "¿Por qué se considera la Reconstrucción una 'revolución inacabada'?",
+        quiz4Opt1: "Porque transformó las leyes pero no destruyó completamente la desigualdad social y económica.",
+        quiz4Opt2: "Porque nunca se abolió la esclavitud.",
+        quiz4Opt3: "Porque ningún afroamericano participó en política.",
+
+        quizCorrect: "¡Muy bien! 🎉 Respuesta correcta, puedes pasar a la siguiente parte.",
+        quizIncorrect: "Opps, incorrecto 😅 repasa un poco esta sección.",
+        quizWait: seconds => `Vuelve a intentarlo en ${seconds} segundos... ⏳`
+      },
+
+      en: {
+        mainTitle: "The Unfinished Revolution: Successes and Failures of Reconstruction (1865–1877)",
+        subtitle: "A period of deep change, hope, and betrayal in U.S. history",
+        holaProfe: "Hello Mr. Delcid",
+        startGreeting: "Hello, how are you? 🙂",
+        startIntro: "Before we start, choose your language and tell me your name so I can explain everything step by step.",
+        languageLabel: "Which language do you prefer?",
+        nameLabel: "What is your name?",
+        namePlaceholder: "Type your name here",
+        helperText: "For example: Pablo, Maria, Jesus...",
+        startBtn: "Start 🚀",
+
+        introTitle: "Introduction",
+        introText: name =>
+          `Hi ${name}, the end of the U.S. Civil War in April 1865 did not bring immediate peace, but instead plunged the nation into a constitutional, political, and social crisis. The Union’s victory over the Confederacy left the South physically devastated and the country deeply divided over what to do next. The federal government now faced the huge task of readmitting the former Confederate states and defining the legal, social, and economic status of four million African Americans who had just been freed from slavery. This era, known as Reconstruction, was an ambitious and often chaotic attempt to rebuild the political order of the South on new principles of equality, addressing the “house divided” that Lincoln had warned about years earlier. The central question was not only how to reunite the country, but what freedom would actually mean for the former slaves and how to protect their rights in a hostile society. Although Reconstruction worked as a radical turning point by establishing constitutional foundations for citizenship and male suffrage through the 13th, 14th, and 15th Amendments, it became an incomplete success. It failed to secure long‑term economic and social equality, as the rise of sharecropping and the withdrawal of federal protection in 1877 restored white supremacy and the political subordination of African Americans in the South.`,
+
+        politicalTitle: "Political Successes and Legal Turning Point",
+        politicalText1: name =>
+          `Reconstruction was a major political success because it completely redefined the relationship between the federal government and the states, as well as the very definition of who counted as an American citizen. As Brinkley explains, the Reconstruction Amendments represented a monumental shift in federal power, limiting the ability of states to discriminate. The 13th Amendment, ratified in 1865, officially abolished slavery throughout the United States, destroying the legal foundation of the Southern economy. However, Southern states quickly responded by creating Black Codes, laws designed to restrict the freedom of freedpeople and push them back into plantation work under conditions similar to slavery.`,
+        politicalText2:
+          `In response to this resistance, the Radical Congress passed the 14th Amendment, which guaranteed “equal protection of the laws” and birthright citizenship, effectively overturning the infamous Dred Scott decision of 1857 that had denied citizenship to Black people. Finally, the 15th Amendment prohibited states from denying the right to vote based on race, color, or previous condition of servitude. These amendments broke sharply with the previous U.S. constitutional tradition. Under the protection of the Reconstruction Acts of 1867, which divided the South into military districts controlled by Union generals, African Americans began to exercise real political power. For the first time, Black men took part in constitutional conventions to write new, more progressive state constitutions and were elected to high public offices. Nearly 2,000 African Americans served at local, state, and federal levels, including Hiram Revels and Blanche K. Bruce, the first Black U.S. senators. This period proved that an interracial democracy was possible in the South, marking a clear—though brief—turning point in American history.`,
+
+        economicTitle: "Economic Failures: Continuity of Dependence",
+        economicText1: name =>
+          `Despite those legal and political advances, the era failed badly at providing the economic foundation needed for true independence and full citizenship. Brinkley emphasizes that the federal government’s inability to carry out serious land reform—often summed up in the broken promise of “40 acres and a mule”—left most freedpeople without land or capital of their own. Without control over land or tools, African Americans were forced to work for their former masters. The federal government mostly respected the property rights of ex‑Confederates over the needs of freedpeople, which severely limited the impact of Reconstruction.`,
+        economicText2:
+          `As a result, the South quickly shifted into systems like sharecropping and the crop‑lien. In sharecropping, Black farmers worked plots of land owned by white landlords in exchange for a share of the final crop. However, landowners charged very high interest rates for tools, seeds, and food given on credit throughout the year. Because the landlords kept the accounts, they often cheated, and sharecroppers usually ended the year owing more than they earned. This trapped families in a permanent cycle of debt, forcing them to stay on the land year after year to try to pay it off. This economic structure clearly continued the plantation system, keeping African Americans dependent and economically subordinate, which undercut the political freedom they had technically gained through the amendments.`,
+
+        socialTitle: "Social Collapse and the End of Federal Protection",
+        socialText1:
+          `The social gains of Reconstruction—such as public schools created with the help of the Freedmen’s Bureau and new colleges for African Americans—were eventually undermined by organized violence and political fatigue in the North. Terrorist groups like the Ku Klux Klan used murder, lynching, and intimidation to stop African Americans from using their new constitutional rights and to frighten white Republicans (called scalawags and carpetbaggers). As Northern support for Reconstruction faded due to economic problems like the Panic of 1873 and political corruption, the federal government became less willing to use military force to protect freedpeople.`,
+        socialText2:
+          `The era reached its final failure with the disputed Compromise of 1877, which settled the presidential election between Rutherford B. Hayes and Samuel Tilden. In exchange for the presidency, Hayes agreed to withdraw the last federal troops from the South and allow Southern states to handle their own affairs. This led to the immediate “Redemption” of Southern governments by white Democrats, who quickly enforced Black Codes and later Jim Crow laws to institutionalize segregation and take away African Americans’ voting rights, almost completely removing them from political life. As Brinkley shows, the withdrawal of federal oversight meant that the constitutional promises of the 1860s would remain largely unfulfilled for nearly a century.`,
+
+        conclusionTitle: "Conclusion",
+        conclusionText: name =>
+          `In summary, Reconstruction was a revolution that began but did not finish, an attempt to deeply change Southern society that was blocked by local resistance and national indifference. It succeeded in creating a durable legal framework that finally recognized African Americans as citizens with equal rights under the law, but it failed to break the old economic and social hierarchies of the South. The era ended in a tragic paradox: this “Unfinished Revolution” created the legal weapons (the 14th and 15th Amendments) that would later be used in the 20th‑century Civil Rights Movement, but in the short term it left former slaves in a fragile form of “freedom” that often looked very similar to their previous bondage. Reconstruction set vital legal precedents, but the lack of economic and social commitment prevented those rights from becoming real for most African Americans until much later. Thanks for getting this far, ${name}, you’re doing great 💪📚`,
+
+        quiz0Question: "Right after the Civil War ends, what main problem does the U.S. face?",
+        quiz0Opt1: "Everything is rebuilt quickly without conflict.",
+        quiz0Opt2: "Deciding how to readmit the South and what freedom means for ex‑slaves.",
+        quiz0Opt3: "Choosing whether to return to British rule.",
+
+        quiz1Question: "What did the 13th, 14th, and 15th Amendments do during Reconstruction?",
+        quiz1Opt1: "They abolished slavery, defined citizenship, and protected Black men’s right to vote.",
+        quiz1Opt2: "They returned total power to Southern states.",
+        quiz1Opt3: "They banned elections in the South.",
+
+        quiz2Question: "Why did sharecropping keep many African Americans economically dependent?",
+        quiz2Opt1: "Because they were always paid very high wages.",
+        quiz2Opt2: "Because they went into debt for tools and could almost never pay it off.",
+        quiz2Opt3: "Because they were not allowed to work the land.",
+
+        quiz3Question: "What effect did the Compromise of 1877 have?",
+        quiz3Opt1: "It strengthened the federal army’s presence in the South.",
+        quiz3Opt2: "It withdrew federal troops and allowed white Southern governments to limit Black rights.",
+        quiz3Opt3: "It ended the American Revolution against Britain.",
+
+        quiz4Question: "Why is Reconstruction considered an “unfinished revolution”?",
+        quiz4Opt1: "Because it transformed the laws but did not fully destroy social and economic inequality.",
+        quiz4Opt2: "Because slavery was never abolished.",
+        quiz4Opt3: "Because no African American ever held office.",
+
+        quizCorrect: "Great job! 🎉 Correct answer, you can move on to the next part.",
+        quizIncorrect: "Opps, incorrect 😅 review this section a bit.",
+        quizWait: seconds => `Try again in ${seconds} seconds... ⏳`
+      }
+    };
+
+    let currentLang = "es";
+    let studentName = "estudiante";
+
+    const langButtons = document.querySelectorAll(".lang-btn");
+    const startPanel = document.getElementById("start-panel");
+    const startBtn = document.getElementById("start-btn");
+    const nameInput = document.getElementById("name-input");
+
+    const mainTitleEl = document.getElementById("main-title");
+    const subtitleEl = document.getElementById("subtitle");
+    const holaProfeEl = document.getElementById("hola-profe");
+    const startGreetingEl = document.getElementById("start-greeting");
+    const startIntroEl = document.getElementById("start-intro");
+    const languageLabelEl = document.getElementById("language-label");
+    const nameLabelEl = document.getElementById("name-label");
+    const helperTextEl = document.getElementById("helper-text");
+
+    function updateLanguageText() {
+      const t = translations[currentLang];
+      document.documentElement.lang = currentLang;
+
+      mainTitleEl.textContent = t.mainTitle;
+      subtitleEl.textContent = t.subtitle;
+      holaProfeEl.textContent = t.holaProfe;
+      startGreetingEl.textContent = t.startGreeting;
+      startIntroEl.textContent = t.startIntro;
+      languageLabelEl.textContent = t.languageLabel;
+      nameLabelEl.textContent = t.nameLabel;
+      nameInput.placeholder = t.namePlaceholder;
+      helperTextEl.textContent = t.helperText;
+      startBtn.textContent = t.startBtn;
+
+      document.querySelector("[data-i18n-key='intro-title']").textContent = t.introTitle;
+      document.querySelector("[data-i18n-key='political-title']").textContent = t.politicalTitle;
+      document.querySelector("[data-i18n-key='economic-title']").textContent = t.economicTitle;
+      document.querySelector("[data-i18n-key='social-title']").textContent = t.socialTitle;
+      document.querySelector("[data-i18n-key='conclusion-title']").textContent = t.conclusionTitle;
+
+      document.querySelector("[data-i18n-key='quiz0-question']").textContent = t.quiz0Question;
+      document.querySelector("[data-i18n-key='quiz0-opt1']").textContent = t.quiz0Opt1;
+      document.querySelector("[data-i18n-key='quiz0-opt2']").textContent = t.quiz0Opt2;
+      document.querySelector("[data-i18n-key='quiz0-opt3']").textContent = t.quiz0Opt3;
+
+      document.querySelector("[data-i18n-key='quiz1-question']").textContent = t.quiz1Question;
+      document.querySelector("[data-i18n-key='quiz1-opt1']").textContent = t.quiz1Opt1;
+      document.querySelector("[data-i18n-key='quiz1-opt2']").textContent = t.quiz1Opt2;
+      document.querySelector("[data-i18n-key='quiz1-opt3']").textContent = t.quiz1Opt3;
+
+      document.querySelector("[data-i18n-key='quiz2-question']").textContent = t.quiz2Question;
+      document.querySelector("[data-i18n-key='quiz2-opt1']").textContent = t.quiz2Opt1;
+      document.querySelector("[data-i18n-key='quiz2-opt2']").textContent = t.quiz2Opt2;
+      document.querySelector("[data-i18n-key='quiz2-opt3']").textContent = t.quiz2Opt3;
+
+      document.querySelector("[data-i18n-key='quiz3-question']").textContent = t.quiz3Question;
+      document.querySelector("[data-i18n-key='quiz3-opt1']").textContent = t.quiz3Opt1;
+      document.querySelector("[data-i18n-key='quiz3-opt2']").textContent = t.quiz3Opt2;
+      document.querySelector("[data-i18n-key='quiz3-opt3']").textContent = t.quiz3Opt3;
+
+      document.querySelector("[data-i18n-key='quiz4-question']").textContent = t.quiz4Question;
+      document.querySelector("[data-i18n-key='quiz4-opt1']").textContent = t.quiz4Opt1;
+      document.querySelector("[data-i18n-key='quiz4-opt2']").textContent = t.quiz4Opt2;
+      document.querySelector("[data-i18n-key='quiz4-opt3']").textContent = t.quiz4Opt3;
+
+      updateContentWithName();
+    }
+
+    function updateContentWithName() {
+      const t = translations[currentLang];
+      document.querySelector("[data-i18n-key='intro-text']").textContent = t.introText(studentName);
+      document.querySelector("[data-i18n-key='political-text1']").textContent = t.politicalText1(studentName);
+      document.querySelector("[data-i18n-key='political-text2']").textContent = t.politicalText2;
+      document.querySelector("[data-i18n-key='economic-text1']").textContent = t.economicText1(studentName);
+      document.querySelector("[data-i18n-key='economic-text2']").textContent = t.economicText2;
+      document.querySelector("[data-i18n-key='social-text1']").textContent = t.socialText1;
+      document.querySelector("[data-i18n-key='social-text2']").textContent = t.socialText2;
+      document.querySelector("[data-i18n-key='conclusion-text']").textContent = t.conclusionText(studentName);
+    }
+
+    langButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        langButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentLang = btn.dataset.lang;
+        updateLanguageText();
+      });
+    });
+
+    const accordionEl = document.getElementById("accordion");
+
+    startBtn.addEventListener("click", () => {
+      const rawName = nameInput.value.trim();
+      studentName = rawName || (currentLang === "es" ? "estudiante" : "student");
+      updateContentWithName();
+
+      startPanel.style.display = "none";
+      accordionEl.style.display = "flex";
+
+      const cards = document.querySelectorAll(".card");
+      cards.forEach((card, idx) => {
+        const header = card.querySelector(".card-header");
+        const content = card.querySelector(".card-content");
+        if (idx === 0) {
+          card.classList.add("open");
+          header.setAttribute("aria-expanded", "true");
+          content.style.maxHeight = content.scrollHeight + "px";
+        } else {
+          card.classList.remove("open");
+          header.setAttribute("aria-expanded", "false");
+          content.style.maxHeight = 0;
+        }
+      });
+    });
+
+    document.querySelectorAll(".card").forEach(card => {
+      const header = card.querySelector(".card-header");
+      const content = card.querySelector(".card-content");
+
+      header.addEventListener("click", () => {
+        const isOpen = card.classList.contains("open");
+        const allCards = document.querySelectorAll(".card");
+        allCards.forEach(c => {
+          c.classList.remove("open");
+          const h = c.querySelector(".card-header");
+          const ct = c.querySelector(".card-content");
+          h.setAttribute("aria-expanded", "false");
+          ct.style.maxHeight = 0;
+        });
+
+        if (!isOpen) {
+          card.classList.add("open");
+          header.setAttribute("aria-expanded", "true");
+          content.style.maxHeight = content.scrollHeight + "px";
+        }
+      });
+
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const midX = rect.width / 2;
+        const midY = rect.height / 2;
+
+        const rotateX = ((y - midY) / midY) * -8;
+        const rotateY = ((x - midX) / midX) * 8;
+
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(8px)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "rotateX(0deg) rotateY(0deg) translateZ(0)";
+      });
+    });
+
+    const QUIZ_BLOCK_TIME = 10;
+
+    document.querySelectorAll(".quiz-box").forEach(box => {
+      const options = box.querySelectorAll(".quiz-option");
+      const messageEl = box.querySelector(".quiz-message");
+      const timerEl = box.querySelector(".quiz-timer");
+
+      let lockedUntil = 0;
+      let timerInterval = null;
+
+      function setLocked(lock) {
+        options.forEach(opt => {
+          if (lock) {
+            opt.classList.add("disabled");
+          } else {
+            opt.classList.remove("disabled");
+            opt.classList.remove("correct", "incorrect");
+          }
+        });
+      }
+
+      function startLockTimer() {
+        lockedUntil = Date.now() + QUIZ_BLOCK_TIME * 1000;
+        setLocked(true);
+        updateTimer();
+        timerInterval = setInterval(updateTimer, 500);
+      }
+
+      function updateTimer() {
+        const now = Date.now();
+        if (now >= lockedUntil) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerEl.textContent = "";
+          setLocked(false);
+          messageEl.textContent = "";
+          return;
+        }
+        const secondsLeft = Math.ceil((lockedUntil - now) / 1000);
+        const t = translations[currentLang];
+        timerEl.textContent = t.quizWait(secondsLeft);
+      }
+
+      options.forEach(opt => {
+        opt.addEventListener("click", () => {
+          const now = Date.now();
+          if (now < lockedUntil) return;
+
+          const isCorrect = opt.dataset.correct === "true";
+          const t = translations[currentLang];
+
+          if (isCorrect) {
+            opt.classList.add("correct");
+            messageEl.textContent = t.quizCorrect;
+          } else {
+            opt.classList.add("incorrect");
+            messageEl.textContent = t.quizIncorrect;
+            startLockTimer();
+          }
+        });
+      });
+    });
+
+    // Intro doble: En camino / On the way -> créditos -> página
+    function startSimpleIntro() {
+      const intro = document.getElementById("intro-screen");
+      const step1 = document.getElementById("intro-step-1");
+      const step2 = document.getElementById("intro-step-2");
+
+      const STEP_TIME = 2500;  // 2.5 s cada mensaje
+      const FADE_TIME = 800;   // coincide con transition de #intro-screen
+
+      // Paso 1 ya visible por defecto
+      setTimeout(() => {
+        // cambiar a paso 2
+        step1.style.display = "none";
+        step2.style.display = "block";
+      }, STEP_TIME);
+
+      // Después de los dos pasos, se apaga la intro
+      setTimeout(() => {
+        intro.classList.add("hidden");
+        setTimeout(() => {
+          intro.style.display = "none";
+        }, FADE_TIME);
+      }, STEP_TIME * 2);
+    }
+
+    startSimpleIntro();
+    updateLanguageText();
+  </script>
+</body>
+</html>
